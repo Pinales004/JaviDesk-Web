@@ -1,0 +1,144 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+figure {
+  border: 1px solid #3b4a60;
+  border-radius: var(--panel);
+  overflow: hidden;
+  background: #101824;
+  box-shadow:
+    0 26px 60px #01040b88,
+    0 0 0 6px #678bb00c;
+}
+figcaption,
+.strip {
+  padding: 0 3.5%;
+  height: clamp(40px, 8cqw, 52px);
+  font-size: clamp(0.72rem, 2.3cqw, 0.875rem);
+  font-weight: 550;
+}
+figcaption jd-icon {
+  color: var(--muted);
+}
+figcaption span {
+  font-family: var(--mono);
+  font-size: 0.8em;
+  line-height: 1.6;
+  border: 1px solid #445269;
+  border-radius: 5px;
+  padding: 0 6px;
+  color: #c9d6e7;
+}
+strong {
+  margin-left: auto;
+  font-weight: 500;
+  color: var(--ok);
+  font-size: 0.94em;
+}
+.desktop {
+  aspect-ratio: 300/164;
+  background: url('./desktop.svg') center/cover;
+  display: flex;
+  align-items: center;
+  padding-left: 6%;
+}
+.terminal {
+  width: 64%;
+  background: #070d17f5;
+  color: #e3edf9;
+  border: 1px solid #889db477;
+  border-radius: 1.5cqw;
+  box-shadow: 0 12px 28px #01071988;
+  font-size: 2.32cqw;
+  line-height: 1.7;
+}
+.title {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  padding: 1.35cqw 2.3cqw;
+  background: #161e2d;
+  border-bottom: 1px solid #283247;
+  border-radius: 1.5cqw 1.5cqw 0 0;
+  color: #bcc7d6;
+  font: 500 2cqw var(--ui);
+}
+.title span {
+  margin-left: 31%;
+}
+i {
+  width: 1.5cqw;
+  height: 1.5cqw;
+  border-radius: 50%;
+  background: #ff7678;
+}
+i + i {
+  background: #ffc761;
+}
+i:last-of-type {
+  background: #4bd796;
+}
+.shell {
+  padding: 2.8cqw 3.2cqw;
+}
+.out,
+.prompt {
+  margin-top: 2.35cqw;
+}
+b,
+em {
+  color: #50e5fa;
+  font-style: normal;
+  font-weight: 550;
+}
+.shell span {
+  color: #c8a4ff;
+}
+u {
+  color: #60e6b3;
+  text-decoration: none;
+}
+small {
+  color: #adb5c7;
+  font-size: inherit;
+}
+s {
+  display: inline-block;
+  width: 1.3cqw;
+  height: 2.55cqw;
+  background: var(--accent);
+  vertical-align: middle;
+}
+.strip {
+  height: clamp(36px, 7.3cqw, 46px);
+  color: #bfcbdb;
+  font-size: clamp(0.65rem, 2cqw, 0.8rem);
+}
+.strip > jd-icon {
+  color: var(--ok);
+}
+.strip span {
+  height: 1em;
+  border-left: 1px solid #506078;
+  margin: 0 1cqw;
+}
+.tools {
+  margin-left: auto;
+  gap: 3cqw;
+}
+@container (max-width:390px) {
+  figcaption {
+    gap: 5px;
+  }
+  strong.row {
+    gap: 4px;
+  }
+  .tools jd-icon:nth-child(2) {
+    display: none;
+  }
+  .terminal {
+    font-size: 2.55cqw;
+    width: 69%;
+  }
+}

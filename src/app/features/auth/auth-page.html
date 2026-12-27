@@ -1,0 +1,83 @@
+<app-card>
+  <jd-icon class="mark" name="lock" [size]="27" />
+  <h1>{{ screen[0] }}</h1>
+  @if (done()) {
+    <p class="notice" role="status">
+      {{
+        mode === 'recuperar'
+          ? 'Si la cuenta existe, recibirás un código por correo.'
+          : 'Contraseña actualizada.
+    Vuelve a iniciar sesión.'
+      }}
+    </p>
+    <a class="btn" [routerLink]="mode === 'recuperar' ? '/restablecer' : '/login'">{{
+      mode === 'recuperar' ? 'Introducir código' : 'Iniciar sesión'
+    }}</a>
+  } @else {
+    <p>{{ screen[1] }}</p>
+    <form [formGroup]="form" (ngSubmit)="submit()" [attr.aria-busy]="busy()">
+      @for (f of fields; track f.id) {
+        @let invalid = f.control.touched && f.control.invalid;
+        <div>
+          <label [for]="f.id">{{ f.label }}</label>
+          <div class="input">
+            <input
+              [id]="f.id"
+              [name]="f.id"
+              [formControlName]="f.id"
+              [autocomplete]="f.auto"
+              required
+              [class.secret]="f.type === 'password'"
+              [type]="f.reveal() ? 'text' : f.type"
+              [attr.aria-invalid]="invalid"
+              [attr.aria-describedby]="invalid || f.id === 'newPassword' ? f.id + '-help' : null"
+              (input)="error.set('')"
+            />
+            @if (f.type === 'password') {
+              <button
+                type="button"
+                [attr.aria-label]="(f.reveal() ? 'Ocultar ' : 'Mostrar ') + f.label.toLowerCase()"
+                (click)="f.reveal.set(!f.reveal())"
+              >
+                <jd-icon [name]="f.reveal() ? 'hide' : 'eye'" />
+              </button>
+            }
+          </div>
+          @if (invalid || f.id === 'newPassword') {
+            <small
+              [id]="f.id + '-help'"
+              [class.error]="invalid"
+              [attr.role]="invalid ? 'alert' : null"
+              >{{ f.message }}</small
+            >
+          }
+        </div>
+      }
+      @if (mode === 'login') {
+        <a class="forgot" routerLink="/recuperar">¿Olvidaste tu contraseña?</a>
+      }
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+      <app-button type="submit" [loading]="busy()">{{ busy() ? 'Procesando…' : screen[2] }}</app-button>
+    </form>
+  }
+</app-card>
+@if (!done()) {
+  <div class="next">
+    @switch (mode) {
+      @case ('login') {
+        ¿No tienes cuenta? <a routerLink="/registro">Crear cuenta</a>
+      }
+      @case ('recuperar') {
+        <a routerLink="/restablecer">Ya tengo un código</a>
+      }
+      @case ('restablecer') {
+        <a routerLink="/recuperar">Solicitar otro código</a>
+      }
+      @default {
+        <a routerLink="/login">Ir al inicio de sesión</a>
+      }
+    }
+  </div>
+}

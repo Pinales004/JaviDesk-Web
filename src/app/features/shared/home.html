@@ -1,0 +1,102 @@
+<section class="hero">
+  <div class="wrap split">
+    <div>
+      <div class="kicker mono row"><span></span> Acceso remoto para desarrolladores</div>
+      <h1>Tu entorno de desarrollo, <span>desde cualquier lugar.</span></h1>
+      <p class="lead">
+        Conéctate a tu equipo desde el navegador. Solo necesitas el código de la PC de destino para
+        solicitar acceso.
+      </p>
+      <form
+        [formGroup]="form"
+        #submission="ngForm"
+        (ngSubmit)="connect(field)"
+        [attr.aria-busy]="busy()"
+      >
+        <label for="pair">Código de conexión</label>
+        <div class="connect">
+          <div class="entry">
+            <jd-icon name="keyboard" [size]="22" />
+            <input
+              id="pair"
+              required
+              #field
+              formControlName="code"
+              name="pair"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="000 000 000"
+              class="mono"
+              aria-describedby="note code-error"
+              [readonly]="busy()"
+              [attr.aria-invalid]="submission.submitted && code.invalid"
+              (input)="error.set('')"
+            />
+          </div>
+          <app-button type="submit" [loading]="busy()"
+            >{{ busy() ? 'Conectando…' : 'Conectar' }}
+            @if (!busy()) {
+              <jd-icon name="arrow" />
+            }
+          </app-button>
+        </div>
+        <div id="code-error" role="alert">
+          @if (submission.submitted && code.invalid) {
+            <p class="error">Escribe los 9 dígitos del código, con o sin espacios.</p>
+          } @else if (error()) {
+            <p class="error">{{ error() }}</p>
+          }
+        </div>
+        <p class="row note" role="status" id="note">
+          <jd-icon name="shield" [size]="17" />{{
+            busy()
+              ? 'Enviando solicitud…'
+              : 'El equipo de destino debe
+          aprobar el acceso.'
+          }}
+        </p>
+      </form>
+    </div>
+    <jd-preview />
+  </div>
+</section>
+<section class="wrap features" id="funciones" aria-label="Funciones">
+  @for (feature of features; track feature.icon) {
+    <article>
+      <jd-icon [name]="feature.icon" [size]="26" />
+      <h2>{{ feature.name }}</h2>
+      <p>{{ feature.text }}</p>
+      @if (!$first) {
+        <small class="mono">En desarrollo</small>
+      }
+    </article>
+  }
+</section>
+<section class="wrap guide" id="guia">
+  <h2>Cómo funciona</h2>
+  <div>
+    <details>
+      <summary>¿Cómo solicito acceso sin una cuenta?<jd-icon name="chevron" /></summary>
+      <p>
+        Introduce el código de nueve dígitos del equipo y pulsa Conectar. Como invitado puedes solicitar
+        acceso a un solo equipo sin guardarlo en tu cuenta.
+      </p>
+    </details>
+    <details>
+      <summary>¿Qué ocurre después de enviar el código?<jd-icon name="chevron" /></summary>
+      <p>
+        JaviDesk registra la solicitud. La aprobación corresponde al equipo de destino. En la versión de prueba, el agente de
+        Windows permite elegir una ventana y compartir solo vídeo por WebRTC.
+      </p>
+    </details>
+    <details>
+      <summary>¿Para qué sirve crear una cuenta?<jd-icon name="chevron" /></summary>
+      <p>
+        Con una cuenta puedes consultar tus equipos registrados y solicitar acceso a los que estén en
+        línea. Vincula tu PC desde el agente de Windows.
+      </p>
+    </details>
+  </div>
+</section>
