@@ -11,8 +11,19 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
+            "tsConfig": "tsconfig.json",
             "index": "src/index.html",
             "styles": ["src/styles.css"]
+          },
+          "configurations": {
+            "lan": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.lan.ts"
+                }
+              ]
+            }
           }
         },
         "serve": {

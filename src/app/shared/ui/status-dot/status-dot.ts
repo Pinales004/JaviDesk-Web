@@ -1,9 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-
 @Component({
   selector: 'app-status-dot',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span [class.off]="!online()" [attr.aria-label]="online() ? 'En línea' : 'Fuera de línea'"></span>`,
-  styles: [`span{width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block;margin-right:7px}.off{background:#6b7280}`]
+  template: `<span [class.off]="!online()" aria-hidden="true"></span>`,
+  styles: [
+    'span{display:inline-block;background:var(--ok);width:8px;height:8px;border-radius:50%;vertical-align:middle}.off{background:var(--muted)}',
+  ],
 })
-export class StatusDot { readonly online = input(false); }
+export class StatusDot {
+  readonly online = input(false);
+}
