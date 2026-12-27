@@ -1,37 +1,43 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { DeviceCard } from './device-card/device-card';
 import { Device, DevicesApi } from './devices-api';
+import { SessionsApi } from '../sessions/sessions-api';
 
 @Component({
   selector: 'app-devices-page',
+  imports: [DeviceCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <header class="top"><div class="logo">Javi<span>Desk</span></div><strong>Mis dispositivos</strong></header>
+    <h1>Mis dispositivos</h1>
+    @if (error()) { <p role="alert" class="error">{{ error() }}</p> }
     <main class="grid">
       @for (device of devices(); track device.id) {
-        <article class="card">
-          <h2><span class="dot" [class.off]="!device.isOnline"></span>{{ device.name }}</h2>
-          <p>{{ device.operatingSystem ?? 'Windows' }} · {{ device.isOnline ? 'En línea' : 'Fuera de línea' }}</p>
-          <button [disabled]="!device.isOnline">Conectar</button>
-        </article>
+        <app-device-card [device]="device" (connect)="connect($event)" />
       } @empty {
-        <p>Aún no tienes dispositivos guardados. Agrega tu primera PC.</p>
+        <p class="muted">Aún no tienes dispositivos guardados. Agrega tu primera PC desde el agente.</p>
       }
     </main>
   `,
-  styles: [`
-    :host{display:block;max-width:1080px;margin:auto;padding:24px;font-family:Inter,system-ui,sans-serif}
-    .top{display:flex;justify-content:space-between;margin-bottom:20px}
-    .logo{font-weight:900;font-size:24px}.logo span{color:#2563eb}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-    .card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px}
-    .dot{width:9px;height:9px;border-radius:50%;background:#16a34a;display:inline-block;margin-right:7px}
-    .off{background:#9ca3af}
-    button{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700}
-    button:disabled{background:#e5e7eb;color:#6b7280}
-  `]
+  styles: [`.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.muted{color:#9ca3af}.error{color:#f87171}`]
 })
 export class DevicesPage implements OnInit {
   private readonly api = inject(DevicesApi);
+  private readonly sessions = inject(SessionsApi);
+  private readonly router = inject(Router);
   readonly devices = signal<Device[]>([]);
-  ngOnInit() { this.api.list().subscribe(r => this.devices.set(r.data)); }
+  readonly error = signal('');
+
+  ngOnInit() {
+    this.api.list().subscribe({
+      next: r => this.devices.set(r.data),
+      error: () => this.error.set('No se pudieron cargar los dispositivos.')
+    });
+  }
+  connect(device: Device) {
+    this.sessions.create(device.id, null).subscribe({
+      next: r => this.router.navigate(['/sesion', r.data.id]),
+      error: () => this.error.set('No se pudo crear la sesión.')
+    });
+  }
 }
